@@ -1,0 +1,39 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Storage
+storage/app/public/*
+!storage/app/public/.gitkeep
+
+# Cache
+bootstrap/cache/*.php
+.phpunit.result.cache
+
+# Logs
+*.log
+logs/
+
+# Public
+/public/hot
+/public/storage
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+/build/
+dist/
