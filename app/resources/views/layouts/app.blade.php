@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'BDS Cho Thuê')</title>
-    <meta name="description" content="@yield('description', 'Trang web bất động sản cho thuê hàng đầu')">
+    <title>@yield('title', \App\Models\Setting::get('seo_title', 'BDS Cho Thuê'))</title>
+    <meta name="description" content="@yield('description', \App\Models\Setting::get('seo_description', 'Trang web bất động sản cho thuê hàng đầu'))">
+    <meta name="keywords" content="@yield('keywords', \App\Models\Setting::get('seo_keywords', ''))">
+    <meta property="og:site_name" content="{{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}">
+    <meta property="og:type" content="website">
     @yield('meta')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -19,11 +22,19 @@
 
             <!-- Logo -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-9 h-9 border-2 border-[#c9a84c] flex items-center justify-center flex-shrink-0">
-                    <span class="text-[#c9a84c] font-bold text-lg leading-none">B</span>
-                </div>
+                @if(\App\Models\Setting::get('logo_path'))
+                    <img src="{{ asset('storage/' . \App\Models\Setting::get('logo_path')) }}"
+                         alt="{{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}"
+                         class="h-9 w-auto object-contain">
+                @else
+                    <div class="w-9 h-9 border-2 border-[#c9a84c] flex items-center justify-center shrink-0">
+                        <span class="text-[#c9a84c] font-bold text-lg leading-none">
+                            {{ strtoupper(substr(\App\Models\Setting::get('site_name', 'B'), 0, 1)) }}
+                        </span>
+                    </div>
+                @endif
                 <span class="text-white font-bold text-lg tracking-wide">
-                    BDS <span class="text-[#c9a84c]">Cho Thuê</span>
+                    {{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}
                 </span>
             </a>
 
@@ -140,11 +151,19 @@
             <!-- Brand -->
             <div>
                 <div class="flex items-center gap-3 mb-5">
-                    <div class="w-9 h-9 border-2 border-[#c9a84c] flex items-center justify-center">
-                        <span class="text-[#c9a84c] font-bold text-lg leading-none">B</span>
-                    </div>
+                    @if(\App\Models\Setting::get('logo_path'))
+                        <img src="{{ asset('storage/' . \App\Models\Setting::get('logo_path')) }}"
+                             alt="{{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}"
+                             class="h-9 w-auto object-contain">
+                    @else
+                        <div class="w-9 h-9 border-2 border-[#c9a84c] flex items-center justify-center">
+                            <span class="text-[#c9a84c] font-bold text-lg leading-none">
+                                {{ strtoupper(substr(\App\Models\Setting::get('site_name', 'B'), 0, 1)) }}
+                            </span>
+                        </div>
+                    @endif
                     <span class="text-white font-bold text-lg tracking-wide">
-                        BDS <span class="text-[#c9a84c]">Cho Thuê</span>
+                        {{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}
                     </span>
                 </div>
                 <p class="text-white/50 text-sm leading-relaxed">
@@ -219,7 +238,7 @@
         </div>
 
         <div class="border-t footer-divider mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/35">
-            <p>&copy; {{ date('Y') }} BDS Cho Thuê. Tất cả quyền được bảo lưu.</p>
+            <p>&copy; {{ date('Y') }} {{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}. Tất cả quyền được bảo lưu.</p>
             <p>Thiết kế bởi <span class="text-[#c9a84c]">V-Matrix</span></p>
         </div>
     </div>
@@ -229,18 +248,18 @@
 <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
     @if(\App\Models\Setting::get('zalo_url'))
         <a href="{{ \App\Models\Setting::get('zalo_url') }}" target="_blank" rel="noopener"
-           class="chat-btn-zalo w-13 h-13 rounded-full flex items-center justify-center transition-all duration-200"
+           class="chat-btn-zalo rounded-full flex items-center justify-center transition-all duration-200"
            style="width:52px;height:52px;"
            title="Chat Zalo">
             <span class="text-white text-xs font-bold leading-tight text-center">Zalo</span>
         </a>
     @endif
-    @if(\App\Models\Setting::get('fb_page_id'))
-        <a href="https://m.me/{{ \App\Models\Setting::get('fb_page_id') }}" target="_blank" rel="noopener"
+    @if(\App\Models\Setting::get('facebook_url'))
+        <a href="{{ \App\Models\Setting::get('facebook_url') }}" target="_blank" rel="noopener"
            class="chat-btn-fb rounded-full flex items-center justify-center transition-all duration-200"
            style="width:52px;height:52px;"
-           title="Messenger">
-            <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg>
+           title="Facebook">
+            <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
     @endif
 </div>

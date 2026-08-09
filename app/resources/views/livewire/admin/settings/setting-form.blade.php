@@ -5,6 +5,39 @@
         </div>
     @endif
 
+    <!-- Section 0: Site Identity -->
+    <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="font-semibold text-gray-800 text-lg mb-5 border-b pb-3">Nhận diện website</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Tên website</label>
+                <input type="text" wire:model="site_name"
+                       class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 outline-none"
+                       placeholder="BDS Cho Thuê">
+                @error('site_name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Logo</label>
+                <input type="file" wire:model="logo" accept="image/*"
+                       class="border border-gray-300 rounded-lg px-3 py-2 w-full text-sm outline-none">
+                @error('logo') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                @if(\App\Models\Setting::get('logo_path'))
+                    <div class="mt-2 flex items-center gap-3">
+                        <img src="{{ asset('storage/' . \App\Models\Setting::get('logo_path')) }}"
+                             alt="Logo hiện tại" class="h-10 object-contain border rounded p-1">
+                        <span class="text-xs text-gray-400">Logo hiện tại</span>
+                    </div>
+                @endif
+                @if($logo)
+                    <div class="mt-2">
+                        <img src="{{ $logo->temporaryUrl() }}" alt="Preview" class="h-10 object-contain border rounded p-1">
+                        <span class="text-xs text-gray-400">Preview logo mới</span>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+
     <!-- Section 1: Contact Info -->
     <div class="bg-white rounded-xl shadow p-6">
         <h3 class="font-semibold text-gray-800 text-lg mb-5 border-b pb-3">Thông tin liên hệ</h3>
@@ -64,7 +97,42 @@
         </div>
     </div>
 
-    <!-- Section 2: Intro Content -->
+    <!-- Section 2: SEO -->
+    <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="font-semibold text-gray-800 text-lg mb-5 border-b pb-3">Cài đặt SEO</h3>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    SEO Title <span class="text-gray-400 font-normal">(tối đa 160 ký tự)</span>
+                </label>
+                <input type="text" wire:model="seo_title"
+                       class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 outline-none"
+                       placeholder="BDS Cho Thuê - Bất Động Sản Cao Cấp">
+                <p class="text-xs text-gray-400 mt-1">{{ strlen($seo_title) }}/160 ký tự</p>
+                @error('seo_title') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Meta Description <span class="text-gray-400 font-normal">(tối đa 300 ký tự)</span>
+                </label>
+                <textarea wire:model="seo_description" rows="3"
+                          class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 outline-none"
+                          placeholder="Mô tả ngắn về website hiển thị trên Google..."></textarea>
+                <p class="text-xs text-gray-400 mt-1">{{ strlen($seo_description) }}/300 ký tự</p>
+                @error('seo_description') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Keywords</label>
+                <input type="text" wire:model="seo_keywords"
+                       class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 outline-none"
+                       placeholder="bất động sản cho thuê, căn hộ, nhà phố, ...">
+                <p class="text-xs text-gray-400 mt-1">Phân cách bằng dấu phẩy</p>
+                @error('seo_keywords') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Intro Content -->
     <div class="bg-white rounded-xl shadow p-6">
         <h3 class="font-semibold text-gray-800 text-lg mb-5 border-b pb-3">Nội dung giới thiệu</h3>
         <div x-data="{
