@@ -1,62 +1,79 @@
 <div>
     @if($submitted)
-        <div class="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
-            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        <div class="text-center py-10">
+            <div class="w-14 h-14 bg-[#1a2b4a] flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-[#c9a84c]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
             </div>
-            <h3 class="text-green-700 font-semibold text-lg mb-1">Gửi thành công!</h3>
-            <p class="text-green-600 text-sm">Cảm ơn! Chúng tôi sẽ liên hệ bạn sớm nhất.</p>
+            <h3 class="text-[#1a2b4a] font-bold text-lg mb-1">Gửi thành công!</h3>
+            <p class="text-gray-400 text-sm">Cảm ơn! Chúng tôi sẽ liên hệ với bạn sớm nhất.</p>
         </div>
     @else
         <form wire:submit.prevent="submit" class="space-y-4">
+
             <!-- Name -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">
-                    Họ tên <span class="text-red-500">*</span>
+                <label class="filter-label">
+                    Họ tên <span class="text-red-400 normal-case">*</span>
                 </label>
                 <input type="text" wire:model="name"
-                       class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                       class="input-gold"
                        placeholder="Nguyễn Văn A">
-                @error('name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                @error('name')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Phone -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại</label>
+                <label class="filter-label">Số điện thoại</label>
                 <input type="tel" wire:model="phone"
-                       class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                       placeholder="0901234567">
-                @error('phone') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                       class="input-gold"
+                       placeholder="0901 234 567">
+                @error('phone')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Email -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label class="filter-label">Email</label>
                 <input type="email" wire:model="email"
-                       class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                       class="input-gold"
                        placeholder="email@example.com">
-                @error('email') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                @error('email')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Message -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">
-                    Nội dung <span class="text-red-500">*</span>
+                <label class="filter-label">
+                    Nội dung <span class="text-red-400 normal-case">*</span>
                 </label>
                 <textarea wire:model="message" rows="4"
-                          class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition resize-none"
+                          class="input-gold resize-none"
                           placeholder="Tôi muốn tìm hiểu thêm về bất động sản này..."></textarea>
-                @error('message') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                @error('message')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <button type="submit"
                     wire:loading.attr="disabled"
-                    class="w-full bg-blue-600 text-white px-4 py-2.5 rounded-lg hover:bg-blue-700 font-medium transition disabled:opacity-60">
+                    class="btn-primary w-full text-center justify-center"
+                    style="display:block; padding:0.875rem 1.5rem;">
                 <span wire:loading.remove>Gửi liên hệ</span>
-                <span wire:loading>Đang gửi...</span>
+                <span wire:loading class="flex items-center justify-center gap-2">
+                    <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    Đang gửi...
+                </span>
             </button>
+
         </form>
     @endif
 </div>
