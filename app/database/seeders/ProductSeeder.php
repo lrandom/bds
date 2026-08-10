@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Province;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 class ProductSeeder extends Seeder
 {
@@ -323,7 +324,10 @@ class ProductSeeder extends Seeder
         $imageCounter = 1;
 
         foreach ($products as $data) {
-            $product = Product::create(array_merge($data, ['is_active' => true]));
+            $product = Product::create(array_merge($data, [
+                'is_active' => true,
+                'slug'      => Str::slug($data['title']),
+            ]));
 
             // Download and attach 3 images per product
             for ($i = 0; $i < 3; $i++) {
