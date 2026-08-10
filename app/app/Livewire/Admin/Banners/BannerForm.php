@@ -12,8 +12,8 @@ class BannerForm extends Component
     use WithFileUploads;
 
     public ?int $bannerId = null;
-    public string $title = '';
-    public string $link = '';
+    public ?string $title = null;
+    public ?string $link = null;
     public string $position = 'home';
     public int $order = 0;
     public bool $is_active = true;
@@ -26,8 +26,8 @@ class BannerForm extends Component
 
         if ($bannerId) {
             $banner = Banner::findOrFail($bannerId);
-            $this->title = $banner->title ?? '';
-            $this->link = $banner->link ?? '';
+            $this->title = $banner->title;
+            $this->link = $banner->link;
             $this->position = $banner->position;
             $this->order = $banner->order;
             $this->is_active = $banner->is_active;
@@ -39,7 +39,11 @@ class BannerForm extends Component
     {
         $this->validate([
             'title'    => 'nullable|string|max:255',
-            'link'     => 'nullable|url|max:255',
+            'link'     => ['nullable', 'max:255', function ($attr, $value, $fail) {
+                if ($value && !filter_var($value, FILTER_VALIDATE_URL)) {
+                    $fail('Link không hợp lệ (phải bắt đầu bằng https://).');
+                }
+            }],
             'position' => 'required|in:home,listing',
             'order'    => 'integer|min:0',
             'image'    => $this->bannerId ? 'nullable|image|max:5120' : 'required|image|max:5120',

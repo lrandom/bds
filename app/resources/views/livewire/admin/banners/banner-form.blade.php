@@ -17,7 +17,7 @@
         <!-- Link -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Link</label>
-            <input type="url" wire:model="link"
+            <input type="text" wire:model="link"
                    class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                    placeholder="https://...">
             @error('link') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror

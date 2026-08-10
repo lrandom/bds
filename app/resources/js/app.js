@@ -1,9 +1,5 @@
-import Alpine from 'alpinejs'
 import GLightbox from 'glightbox'
 import 'glightbox/dist/css/glightbox.css'
-
-window.Alpine = Alpine
-Alpine.start()
 
 // Init GLightbox on page load
 document.addEventListener('DOMContentLoaded', () => {
