@@ -3,12 +3,13 @@
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-lg font-semibold text-gray-700">Danh sách danh mục</h2>
         <div class="flex items-center gap-3">
-            <div x-data x-show="$wire.selectedIds.length > 0" x-cloak>
-                <button @click="if(confirm('Xóa ' + $wire.selectedIds.length + ' danh mục đã chọn?')) $wire.bulkDelete()"
-                        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm flex items-center gap-1">
-                    🗑 Xóa đã chọn (<span x-text="$wire.selectedIds.length"></span>)
-                </button>
-            </div>
+            @if(count($selectedIds) > 0)
+            <button wire:click="bulkDelete"
+                    wire:confirm="Xóa {{ count($selectedIds) }} danh mục đã chọn?"
+                    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm">
+                🗑 Xóa đã chọn ({{ count($selectedIds) }})
+            </button>
+            @endif
             <button wire:click="openCreate"
                     class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium transition text-sm">
                 + Thêm danh mục
