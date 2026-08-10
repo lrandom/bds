@@ -116,20 +116,22 @@
                 <div x-data="{
                         quill: null,
                         init() {
-                            this.quill = new Quill(this.$refs.editor, {
-                                theme: 'snow',
-                                modules: {
-                                    toolbar: [
-                                        ['bold', 'italic', 'underline'],
-                                        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                                        ['link'],
-                                        ['clean']
-                                    ]
-                                }
-                            });
-                            this.quill.root.innerHTML = $wire.description || '';
-                            this.quill.on('text-change', () => {
-                                $wire.set('description', this.quill.root.innerHTML);
+                            this.$nextTick(() => {
+                                this.quill = new Quill(this.$refs.editor, {
+                                    theme: 'snow',
+                                    modules: {
+                                        toolbar: [
+                                            ['bold', 'italic', 'underline'],
+                                            [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                                            ['link'],
+                                            ['clean']
+                                        ]
+                                    }
+                                });
+                                this.quill.root.innerHTML = $wire.description || '';
+                                this.quill.on('text-change', () => {
+                                    $wire.set('description', this.quill.root.innerHTML);
+                                });
                             });
                         }
                     }">
