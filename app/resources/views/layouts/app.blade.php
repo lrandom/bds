@@ -239,7 +239,7 @@
 
         <div class="border-t footer-divider mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/35">
             <p>&copy; {{ date('Y') }} {{ \App\Models\Setting::get('site_name', 'BDS Cho Thuê') }}. Tất cả quyền được bảo lưu.</p>
-            <p>Thiết kế bởi <span class="text-[#c9a84c]">V-Matrix</span></p>
+            <p>Thiết kế bởi <a href="https://web.facebook.com/vo.danh.7739/" target="_blank" rel="noopener" class="text-[#c9a84c] hover:underline">V-Matrix</a></p>
         </div>
     </div>
 </footer>

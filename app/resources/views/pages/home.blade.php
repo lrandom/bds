@@ -78,9 +78,9 @@
                     @endforeach
                 </select>
                 <button type="submit"
-                        class="btn-primary flex-shrink-0 flex items-center gap-2 justify-center"
-                        style="padding: 0.875rem 2rem;">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        class="btn-primary shrink-0"
+                        style="padding: 0.875rem 2rem; display:inline-flex; align-items:center; gap:0.5rem; justify-content:center; white-space:nowrap;">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink:0;">
                         <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
                     </svg>
                     Tìm kiếm

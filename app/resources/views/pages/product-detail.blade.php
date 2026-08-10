@@ -44,7 +44,8 @@
                    data-gallery="product-gallery">
                     <img src="{{ $product->cover_image }}" alt="{{ $product->title }}"
                          class="w-full object-cover hover:opacity-95 transition-opacity duration-300"
-                         style="height:420px; object-fit:cover;">
+                         style="height:420px; object-fit:cover;"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'420\' viewBox=\'0 0 800 420\'%3E%3Crect width=\'800\' height=\'420\' fill=\'%231a2b4a\'/%3E%3Crect x=\'340\' y=\'150\' width=\'120\' height=\'85\' rx=\'4\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'2\'/%3E%3Cpath d=\'M340 205 l25-30 l30 36 l18-18 l47 37\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'2\'/%3E%3Ccircle cx=\'370\' cy=\'172\' r=\'9\' fill=\'%23c9a84c\'/%3E%3Ctext x=\'400\' y=\'280\' text-anchor=\'middle\' fill=\'%23c9a84c\' font-size=\'14\' font-family=\'sans-serif\' opacity=\'0.7\'%3EKhông có ảnh%3C/text%3E%3C/svg%3E'">
                 </a>
                 @if($images->count() > 1)
                 <div class="grid grid-cols-4 gap-2">
@@ -55,7 +56,8 @@
                            data-gallery="product-gallery">
                             <img src="{{ $image->getUrl('thumb') }}" alt="{{ $product->title }}"
                                  class="w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                 style="height:80px; object-fit:cover;">
+                                 style="height:80px; object-fit:cover;"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'80\' viewBox=\'0 0 200 80\'%3E%3Crect width=\'200\' height=\'80\' fill=\'%231a2b4a\'/%3E%3Crect x=\'80\' y=\'22\' width=\'40\' height=\'28\' rx=\'2\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'1.5\'/%3E%3Ccircle cx=\'90\' cy=\'31\' r=\'4\' fill=\'%23c9a84c\'/%3E%3Cpath d=\'M80 42 l10-10 l10 12 l7-7 l13 15\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'1.5\'/%3E%3C/svg%3E'">
                             <div class="absolute inset-0 bg-[#1a2b4a]/0 group-hover:bg-[#1a2b4a]/20 transition-colors duration-200"></div>
                         </a>
                     @endforeach
@@ -199,7 +201,8 @@
                         <a href="{{ route('product.detail', $hot->slug) }}" class="flex gap-3 group">
                             <div class="w-16 h-14 shrink-0 overflow-hidden" style="border-radius:1px;">
                                 <img src="{{ $hot->cover_image }}" alt="{{ $hot->title }}"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                                     onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'56\' viewBox=\'0 0 64 56\'%3E%3Crect width=\'64\' height=\'56\' fill=\'%231a2b4a\'/%3E%3Crect x=\'20\' y=\'14\' width=\'24\' height=\'18\' rx=\'2\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'1.5\'/%3E%3Ccircle cx=\'27\' cy=\'20\' r=\'3\' fill=\'%23c9a84c\'/%3E%3Cpath d=\'M20 28 l7-7 l7 8 l4-4 l8 10\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'1.5\'/%3E%3C/svg%3E'">
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="text-[0.8rem] font-semibold text-[#1a2b4a] line-clamp-2 group-hover:text-[#c9a84c] transition-colors leading-snug">

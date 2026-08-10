@@ -4,7 +4,8 @@
         <img src="{{ $product->cover_image }}"
              alt="{{ $product->title }}"
              class="w-full h-full object-cover"
-             loading="lazy">
+             loading="lazy"
+             onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'280\' viewBox=\'0 0 400 280\'%3E%3Crect width=\'400\' height=\'280\' fill=\'%231a2b4a\'/%3E%3Crect x=\'150\' y=\'90\' width=\'100\' height=\'70\' rx=\'4\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'2\'/%3E%3Cpath d=\'M150 130 l20-25 l25 30 l15-15 l40 30\' fill=\'none\' stroke=\'%23c9a84c\' stroke-width=\'2\'/%3E%3Ccircle cx=\'175\' cy=\'108\' r=\'7\' fill=\'%23c9a84c\'/%3E%3Ctext x=\'200\' y=\'195\' text-anchor=\'middle\' fill=\'%23c9a84c\' font-size=\'12\' font-family=\'sans-serif\' opacity=\'0.7\'%3EKhông có ảnh%3C/text%3E%3C/svg%3E'">
         @if($product->is_hot)
             <span class="badge-hot absolute top-3 left-3 z-10">HOT</span>
         @endif
