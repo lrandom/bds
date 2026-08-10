@@ -128,9 +128,9 @@
                                         ]
                                     }
                                 });
-                                this.quill.root.innerHTML = $wire.description || '';
+                                this.quill.root.innerHTML = this.$wire.description || '';
                                 this.quill.on('text-change', () => {
-                                    $wire.set('description', this.quill.root.innerHTML);
+                                    this.$wire.set('description', this.quill.root.innerHTML);
                                 });
                             });
                         }

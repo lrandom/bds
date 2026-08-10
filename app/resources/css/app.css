@@ -229,6 +229,11 @@
     color: #1a2b4a;
 }
 
+/* Admin — cursor pointer for all buttons */
+button, [wire\:click], [x-on\:click], [role="button"] {
+    cursor: pointer;
+}
+
 /* Pagination gold active */
 nav[aria-label="Pagination"] span[aria-current="page"] span,
 .pagination .active {

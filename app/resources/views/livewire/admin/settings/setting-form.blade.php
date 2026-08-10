@@ -138,21 +138,23 @@
         <div x-data="{
                 quill: null,
                 init() {
-                    this.quill = new Quill(this.$refs.editor, {
-                        theme: 'snow',
-                        modules: {
-                            toolbar: [
-                                [{ 'header': [1, 2, 3, false] }],
-                                ['bold', 'italic', 'underline'],
-                                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                                ['link', 'image'],
-                                ['clean']
-                            ]
-                        }
-                    });
-                    this.quill.root.innerHTML = $wire.intro_content || '';
-                    this.quill.on('text-change', () => {
-                        $wire.set('intro_content', this.quill.root.innerHTML);
+                    this.$nextTick(() => {
+                        this.quill = new Quill(this.$refs.editor, {
+                            theme: 'snow',
+                            modules: {
+                                toolbar: [
+                                    [{ 'header': [1, 2, 3, false] }],
+                                    ['bold', 'italic', 'underline'],
+                                    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                                    ['link', 'image'],
+                                    ['clean']
+                                ]
+                            }
+                        });
+                        this.quill.root.innerHTML = this.$wire.intro_content || '';
+                        this.quill.on('text-change', () => {
+                            this.$wire.set('intro_content', this.quill.root.innerHTML);
+                        });
                     });
                 }
             }">
