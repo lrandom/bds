@@ -29,7 +29,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/san-pham/tao', fn() => view('admin.products.form'))->name('products.create');
     Route::get('/san-pham/{id}/sua', fn(int $id) => view('admin.products.form', ['productId' => $id]))->name('products.edit');
     Route::get('/danh-muc', fn() => view('admin.categories.index'))->name('categories.index');
+    Route::get('/danh-muc/tao', fn() => view('admin.categories.form'))->name('categories.create');
+    Route::get('/danh-muc/{id}/sua', fn(int $id) => view('admin.categories.form', ['categoryId' => $id]))->name('categories.edit');
     Route::get('/banner', fn() => view('admin.banners.index'))->name('banners.index');
+    Route::get('/banner/tao', fn() => view('admin.banners.form'))->name('banners.create');
+    Route::get('/banner/{id}/sua', fn(int $id) => view('admin.banners.form', ['bannerId' => $id]))->name('banners.edit');
     Route::get('/nguoi-dung', fn() => view('admin.users.index'))->name('users.index');
     Route::get('/lien-he', fn() => view('admin.contacts.index'))->name('contacts.index');
     Route::get('/cai-dat', fn() => view('admin.settings.index'))->name('settings.index');

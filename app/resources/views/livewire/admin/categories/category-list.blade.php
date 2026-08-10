@@ -6,14 +6,14 @@
             @if(count($selectedIds) > 0)
             <button wire:click="bulkDelete"
                     wire:confirm="Xóa {{ count($selectedIds) }} danh mục đã chọn?"
-                    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm">
+                    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm cursor-pointer">
                 🗑 Xóa đã chọn ({{ count($selectedIds) }})
             </button>
             @endif
-            <button wire:click="openCreate"
-                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium transition text-sm">
+            <a href="{{ route('admin.categories.create') }}"
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium transition text-sm">
                 + Thêm danh mục
-            </button>
+            </a>
         </div>
     </div>
 
@@ -72,8 +72,8 @@
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
-                                <button wire:click="openEdit({{ $cat->id }})"
-                                        class="text-blue-600 hover:text-blue-700 text-sm font-medium">Sửa</button>
+                                <a href="{{ route('admin.categories.edit', $cat->id) }}"
+                                   class="text-blue-600 hover:text-blue-700 text-sm font-medium">Sửa</a>
                                 <button wire:click="delete({{ $cat->id }})"
                                         wire:confirm="Bạn có chắc muốn xóa danh mục này?"
                                         class="text-red-600 hover:text-red-700 text-sm font-medium">Xóa</button>
@@ -92,51 +92,4 @@
         </div>
     </div>
 
-    <!-- Modal -->
-    @if($showModal)
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50" x-data x-init>
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 mx-4">
-            <div class="flex items-center justify-between mb-5">
-                <h3 class="text-lg font-semibold text-gray-800">{{ $editId ? 'Sửa danh mục' : 'Thêm danh mục' }}</h3>
-                <button wire:click="closeModal" class="text-gray-400 hover:text-gray-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Tên danh mục <span class="text-red-500">*</span></label>
-                    <input type="text" wire:model="name"
-                           class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-                           placeholder="Tên danh mục">
-                    @error('name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Thứ tự</label>
-                    <input type="number" wire:model="order" min="0"
-                           class="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" wire:model="is_active" class="w-4 h-4 rounded text-blue-600">
-                        <span class="text-sm font-medium text-gray-700">Hiển thị</span>
-                    </label>
-                </div>
-            </div>
-
-            <div class="flex gap-3 mt-6">
-                <button wire:click="save"
-                        class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 font-medium transition">
-                    Lưu
-                </button>
-                <button wire:click="closeModal"
-                        class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200 font-medium transition">
-                    Huỷ
-                </button>
-            </div>
-        </div>
-    </div>
-    @endif
 </div>
