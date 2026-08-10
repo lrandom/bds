@@ -22,6 +22,8 @@ class CategoryList extends Component
     public string $name = '';
     public int $order = 0;
     public bool $is_active = true;
+    public array $selectedIds = [];
+    public bool $selectAll = false;
 
     public function updatingSearch(): void { $this->resetPage(); }
     public function updatingStatus(): void { $this->resetPage(); }
@@ -83,10 +85,32 @@ class CategoryList extends Component
         $cat->update(['is_active' => !$cat->is_active]);
     }
 
+    public function updatedSelectAll(bool $value): void
+    {
+        $this->selectedIds = $value
+            ? $this->categories->pluck('id')->map(fn($id) => (string) $id)->toArray()
+            : [];
+    }
+
+    public function updatedSelectedIds(): void
+    {
+        $this->selectAll = false;
+    }
+
     public function delete(int $id): void
     {
         Category::findOrFail($id)->delete();
         session()->flash('success', 'Đã xóa danh mục.');
+    }
+
+    public function bulkDelete(): void
+    {
+        if (empty($this->selectedIds)) return;
+        $count = count($this->selectedIds);
+        Category::whereIn('id', $this->selectedIds)->delete();
+        $this->selectedIds = [];
+        $this->selectAll = false;
+        session()->flash('success', "Đã xóa {$count} danh mục.");
     }
 
     public function render()

@@ -1,6 +1,12 @@
 <div>
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-lg font-semibold text-gray-700">Danh sách liên hệ</h2>
+        <div x-data x-show="$wire.selectedIds.length > 0" x-cloak>
+            <button @click="if(confirm('Xóa ' + $wire.selectedIds.length + ' liên hệ đã chọn?')) $wire.bulkDelete()"
+                    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm flex items-center gap-1">
+                🗑 Xóa đã chọn (<span x-text="$wire.selectedIds.length"></span>)
+            </button>
+        </div>
     </div>
 
     @if(session('success'))
@@ -23,6 +29,9 @@
         <table class="w-full">
             <thead class="bg-gray-50">
                 <tr>
+                    <th class="px-4 py-3">
+                        <input type="checkbox" wire:model.live="selectAll" class="rounded border-gray-300 text-blue-600">
+                    </th>
                     <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Tên</th>
                     <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">SĐT</th>
                     <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Email</th>
@@ -36,6 +45,10 @@
             <tbody class="divide-y divide-gray-200">
                 @forelse($this->contacts as $contact)
                     <tr class="hover:bg-gray-50 {{ !$contact->is_read ? 'font-medium' : '' }}">
+                        <td class="px-4 py-3">
+                            <input type="checkbox" wire:model.live="selectedIds" value="{{ $contact->id }}"
+                                   class="rounded border-gray-300 text-blue-600">
+                        </td>
                         <td class="px-4 py-3 text-sm text-gray-800">{{ $contact->name }}</td>
                         <td class="px-4 py-3 text-sm text-gray-600">{{ $contact->phone ?? '-' }}</td>
                         <td class="px-4 py-3 text-sm text-gray-600">{{ $contact->email ?? '-' }}</td>
@@ -74,7 +87,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="px-4 py-10 text-center text-gray-400 text-sm">Không có liên hệ nào.</td>
+                        <td colspan="9" class="px-4 py-10 text-center text-gray-400 text-sm">Không có liên hệ nào.</td>
                     </tr>
                 @endforelse
             </tbody>

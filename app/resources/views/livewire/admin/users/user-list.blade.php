@@ -1,6 +1,12 @@
 <div>
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-lg font-semibold text-gray-700">Danh sách người dùng</h2>
+        <div x-data x-show="$wire.selectedIds.length > 0" x-cloak>
+            <button @click="if(confirm('Xóa ' + $wire.selectedIds.length + ' người dùng đã chọn?')) $wire.bulkDelete()"
+                    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm flex items-center gap-1">
+                🗑 Xóa đã chọn (<span x-text="$wire.selectedIds.length"></span>)
+            </button>
+        </div>
     </div>
 
     @if(session('success'))
@@ -35,6 +41,9 @@
         <table class="w-full">
             <thead class="bg-gray-50">
                 <tr>
+                    <th class="px-4 py-3">
+                        <input type="checkbox" wire:model.live="selectAll" class="rounded border-gray-300 text-blue-600">
+                    </th>
                     <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Tên</th>
                     <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Email</th>
                     <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Role</th>
@@ -46,6 +55,12 @@
             <tbody class="divide-y divide-gray-200">
                 @forelse($this->users as $user)
                     <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-3">
+                            @if($user->role !== 'admin')
+                                <input type="checkbox" wire:model.live="selectedIds" value="{{ $user->id }}"
+                                       class="rounded border-gray-300 text-blue-600">
+                            @endif
+                        </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold text-sm">
@@ -99,7 +114,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-10 text-center text-gray-400 text-sm">Không tìm thấy người dùng nào.</td>
+                        <td colspan="7" class="px-4 py-10 text-center text-gray-400 text-sm">Không tìm thấy người dùng nào.</td>
                     </tr>
                 @endforelse
             </tbody>

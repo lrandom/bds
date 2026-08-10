@@ -16,6 +16,8 @@ class UserList extends Component
     public string $search = '';
     public string $status = '';
     public string $role = '';
+    public array $selectedIds = [];
+    public bool $selectAll = false;
 
     public function updatingSearch(): void { $this->resetPage(); }
     public function updatingStatus(): void { $this->resetPage(); }
@@ -49,10 +51,32 @@ class UserList extends Component
         User::findOrFail($id)->update(['status' => 'active']);
     }
 
+    public function updatedSelectAll(bool $value): void
+    {
+        $this->selectedIds = $value
+            ? $this->users->filter(fn($u) => $u->role !== 'admin')->pluck('id')->map(fn($id) => (string) $id)->toArray()
+            : [];
+    }
+
+    public function updatedSelectedIds(): void
+    {
+        $this->selectAll = false;
+    }
+
     public function delete(int $id): void
     {
         User::findOrFail($id)->delete();
         session()->flash('success', 'Đã xóa người dùng.');
+    }
+
+    public function bulkDelete(): void
+    {
+        if (empty($this->selectedIds)) return;
+        $count = count($this->selectedIds);
+        User::whereIn('id', $this->selectedIds)->where('role', '!=', 'admin')->delete();
+        $this->selectedIds = [];
+        $this->selectAll = false;
+        session()->flash('success', "Đã xóa {$count} người dùng.");
     }
 
     public function render()

@@ -6,6 +6,7 @@
     <title>@yield('title', 'Admin') - BDS Cho Thuê</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+    @stack('head')
 </head>
 <body class="bg-gray-100 font-sans">
 
@@ -94,6 +95,7 @@
     </div>
 </div>
 
+@stack('scripts')
 @livewireScripts
 </body>
 </html>

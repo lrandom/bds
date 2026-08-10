@@ -20,6 +20,8 @@ class ProductList extends Component
     public ?int $province_id = null;
     public string $status = '';
     public string $is_hot = '';
+    public array $selectedIds = [];
+    public bool $selectAll = false;
 
     public function updatingSearch(): void { $this->resetPage(); }
     public function updatingCategoryId(): void { $this->resetPage(); }
@@ -58,10 +60,32 @@ class ProductList extends Component
         $product->update(['is_active' => !$product->is_active]);
     }
 
+    public function updatedSelectAll(bool $value): void
+    {
+        $this->selectedIds = $value
+            ? $this->products->pluck('id')->map(fn($id) => (string) $id)->toArray()
+            : [];
+    }
+
+    public function updatedSelectedIds(): void
+    {
+        $this->selectAll = false;
+    }
+
     public function delete(int $id): void
     {
         Product::findOrFail($id)->delete();
         session()->flash('success', 'Đã xóa sản phẩm thành công.');
+    }
+
+    public function bulkDelete(): void
+    {
+        if (empty($this->selectedIds)) return;
+        $count = count($this->selectedIds);
+        Product::whereIn('id', $this->selectedIds)->delete();
+        $this->selectedIds = [];
+        $this->selectAll = false;
+        session()->flash('success', "Đã xóa {$count} sản phẩm.");
     }
 
     public function render()

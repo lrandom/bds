@@ -15,6 +15,8 @@ class ContactList extends Component
 
     public string $status = '';
     public ?Contact $viewContact = null;
+    public array $selectedIds = [];
+    public bool $selectAll = false;
 
     public function updatingStatus(): void { $this->resetPage(); }
 
@@ -32,6 +34,18 @@ class ContactList extends Component
         Contact::findOrFail($id)->update(['is_read' => true]);
     }
 
+    public function updatedSelectAll(bool $value): void
+    {
+        $this->selectedIds = $value
+            ? $this->contacts->pluck('id')->map(fn($id) => (string) $id)->toArray()
+            : [];
+    }
+
+    public function updatedSelectedIds(): void
+    {
+        $this->selectAll = false;
+    }
+
     public function delete(int $id): void
     {
         Contact::findOrFail($id)->delete();
@@ -39,6 +53,16 @@ class ContactList extends Component
             $this->viewContact = null;
         }
         session()->flash('success', 'Đã xóa liên hệ.');
+    }
+
+    public function bulkDelete(): void
+    {
+        if (empty($this->selectedIds)) return;
+        $count = count($this->selectedIds);
+        Contact::whereIn('id', $this->selectedIds)->delete();
+        $this->selectedIds = [];
+        $this->selectAll = false;
+        session()->flash('success', "Đã xóa {$count} liên hệ.");
     }
 
     public function viewDetail(int $id): void

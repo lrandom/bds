@@ -2,10 +2,18 @@
     <!-- Header -->
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-lg font-semibold text-gray-700">Danh sách sản phẩm</h2>
-        <a href="{{ route('admin.products.create') }}"
-           class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium transition text-sm">
-            + Thêm sản phẩm
-        </a>
+        <div class="flex items-center gap-3">
+            <div x-data x-show="$wire.selectedIds.length > 0" x-cloak>
+                <button @click="if(confirm('Xóa ' + $wire.selectedIds.length + ' sản phẩm đã chọn?')) $wire.bulkDelete()"
+                        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium transition text-sm flex items-center gap-1">
+                    🗑 Xóa đã chọn (<span x-text="$wire.selectedIds.length"></span>)
+                </button>
+            </div>
+            <a href="{{ route('admin.products.create') }}"
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium transition text-sm">
+                + Thêm sản phẩm
+            </a>
+        </div>
     </div>
 
     <!-- Flash Message -->
@@ -56,6 +64,9 @@
             <table class="w-full">
                 <thead class="bg-gray-50">
                     <tr>
+                        <th class="px-4 py-3">
+                            <input type="checkbox" wire:model.live="selectAll" class="rounded border-gray-300 text-blue-600">
+                        </th>
                         <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Ảnh</th>
                         <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Tiêu đề</th>
                         <th class="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Danh mục</th>
@@ -70,6 +81,10 @@
                 <tbody class="divide-y divide-gray-200">
                     @forelse($this->products as $product)
                         <tr class="hover:bg-gray-50">
+                            <td class="px-4 py-3">
+                                <input type="checkbox" wire:model.live="selectedIds" value="{{ $product->id }}"
+                                       class="rounded border-gray-300 text-blue-600">
+                            </td>
                             <td class="px-4 py-3">
                                 <img src="{{ $product->cover_image }}" alt="{{ $product->title }}"
                                      class="w-14 h-10 object-cover rounded-lg">
@@ -105,7 +120,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-4 py-10 text-center text-gray-400 text-sm">
+                            <td colspan="10" class="px-4 py-10 text-center text-gray-400 text-sm">
                                 Không tìm thấy sản phẩm nào.
                             </td>
                         </tr>
